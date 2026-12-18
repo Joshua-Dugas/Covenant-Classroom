@@ -4,8 +4,8 @@ services:
     container_name: covclass-db
     environment:
       POSTGRES_DB: covenantclassroom
-      POSTGRES_USER: jdugas
-      POSTGRES_PASSWORD: solagratia1
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASS}
     volumes:
       - pgdata:/var/lib/postgresql/data
     healthcheck:
@@ -21,8 +21,8 @@ services:
       - "8080:8080"
     environment:
       SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/covenantclassroom
-      SPRING_DATASOURCE_USERNAME: jdugas
-      SPRING_DATASOURCE_PASSWORD: solagratia1
+      SPRING_DATASOURCE_USERNAME: ${POSTGRES_USER}
+      SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASS}
     depends_on:
       db:
         condition: service_healthy
